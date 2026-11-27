@@ -101,7 +101,9 @@ RUN mkdir /usr/src/rosariosis && \
 # Copy our configuration files.
 COPY conf/config.inc.php /usr/src/rosariosis/config.inc.php
 COPY bin/init /init
-
+RUN mkdir -p /usr/src/rosariosis/plugins/Automatic_Attendance && \
+    curl -L https://gitlab.com/francoisjacquet/Automatic_Attendance/-/archive/master/Automatic_Attendance-master.tar.gz \
+    | tar xz --strip-components=1 -C /usr/src/rosariosis/plugins/Automatic_Attendance
 EXPOSE 80
 
 ENTRYPOINT ["/init"]
