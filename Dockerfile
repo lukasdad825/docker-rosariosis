@@ -104,6 +104,9 @@ COPY bin/init /init
 RUN mkdir -p /usr/src/rosariosis/plugins/Automatic_Attendance && \
     curl -L https://gitlab.com/francoisjacquet/Automatic_Attendance/-/archive/master/Automatic_Attendance-master.tar.gz \
     | tar xz --strip-components=1 -C /usr/src/rosariosis/plugins/Automatic_Attendance
+RUN mkdir -p /usr/src/rosariosis/modules/Student_ID_Card && \
+    curl -L https://gitlab.com/francoisjacquet/Student_ID_Card/-/archive/master/Student_ID_Card-master.tar.gz \
+    | tar xz --strip-components=1 -C /usr/src/rosariosis/modules/Student_ID_Card
 EXPOSE 80
 
 ENTRYPOINT ["/init"]
